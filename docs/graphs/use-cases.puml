@@ -1,0 +1,35 @@
+@startuml
+!pragma layout smetana
+
+top to bottom direction
+
+actor "System user" as User
+
+rectangle "Investments Management" {
+  usecase CreateInvestment as "Create Investment"
+  usecase GetInvestmentsByPerson as "Get Investments by Person"
+  usecase CalculateTotalInvested as "Calculate Total Invested"
+  usecase UpdateInvestment as "Update Investment"
+  usecase DeleteInvestment as "Delete Investment"
+}
+
+rectangle "Persons Management" {
+  usecase CreatePerson as "Create Person"
+  usecase ListPersons as "List Persons"
+  usecase GetPerson as "Get Person"
+  usecase UpdatePerson as "Update Person"
+  usecase DeletePerson as "Delete Person"
+}
+
+User -- CreateInvestment
+User -- GetInvestmentsByPerson
+User -- CalculateTotalInvested
+User -- UpdateInvestment
+User -- DeleteInvestment
+
+User -- CreatePerson
+User -- ListPersons
+User -- GetPerson
+User -- UpdatePerson
+User -- DeletePerson
+@enduml

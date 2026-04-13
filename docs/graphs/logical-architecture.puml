@@ -1,0 +1,60 @@
+@startuml
+!pragma layout smetana
+
+left to right direction
+skinparam linetype ortho
+
+package "Controllers" {
+  class InvestmentController
+  class PersonController
+}
+
+package "Service Implementations" {
+  class InvestmentService
+  class PersonService
+}
+
+package "Service Interfaces" {
+  ' (no explicit service interfaces detected in evidence)
+}
+
+package "Mappers" {
+  interface InvestmentMapper
+  interface PersonMapper
+}
+
+package "DTOs" {
+  class InvestmentDTO
+  class PersonDTO
+}
+
+package "Repositories" {
+  interface InvestmentRepository
+  interface PersonRepository
+}
+
+package "Domain Entities" {
+  class Investment
+  class Person
+}
+
+' Controllers -> Services (uses)
+InvestmentController --> InvestmentService : uses
+PersonController --> PersonService : uses
+
+' Services -> Mappers (uses as evidenced by field injection)
+InvestmentService --> InvestmentMapper : uses
+PersonService --> PersonMapper : uses
+
+' Mappers map DTOs <-> Entities
+InvestmentMapper ..> InvestmentDTO : maps
+InvestmentMapper ..> Investment : maps
+
+PersonMapper ..> PersonDTO : maps
+PersonMapper ..> Person : maps
+
+' Repositories manage Entities
+InvestmentRepository --> Investment : manages
+PersonRepository --> Person : manages
+
+@enduml

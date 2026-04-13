@@ -1,0 +1,39 @@
+@startuml
+!pragma layout smetana
+
+left to right direction
+skinparam linetype ortho
+
+package "Presentation Layer\n(Controllers / API)" as Presentation {
+  class InvestmentController <<RestController>>
+  class PersonController <<RestController>>
+}
+
+package "Service Layer\n(Application Services)" as Service {
+  class InvestmentService
+  class PersonService
+}
+
+package "Domain Layer\n(DTOs, Models, Mappers)" as Domain {
+  class InvestmentDTO
+  class PersonDTO
+  class Investment
+  class Person
+  class InvestmentMapper
+  class PersonMapper
+}
+
+package "Persistence Layer\n(Repositories)" as Persistence {
+  class InvestmentRepository <<JpaRepository>>
+  class PersonRepository <<JpaRepository>>
+}
+
+package "Integration Layer\n(External Clients)" as Integration {
+  ' No external integration components detected
+}
+
+package "Security / Configuration\n(Global handlers & config)" as Config {
+  class GlobalExceptionHandler <<ControllerAdvice>>
+}
+
+@enduml
